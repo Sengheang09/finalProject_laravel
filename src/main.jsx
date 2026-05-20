@@ -7,6 +7,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 
 import './styles.css'
+import './App.css'
 
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'

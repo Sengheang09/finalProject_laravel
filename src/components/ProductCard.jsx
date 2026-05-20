@@ -5,60 +5,49 @@ export default function ProductCard({ product }) {
   const { addToCart } = useCart()
 
   return (
-    <div className="col-sm-6 col-lg-4 col-xl-3">
-      <div className="card h-100 border-0 shadow-sm hover-card product-card">
-        <div className="position-relative">
-          <img
-            src={product.image_url}
-            className="card-img-top product-img"
-            alt={product.name}
-            style={{
-              height: '200px',
-              objectFit: 'contain',
-              padding: '1rem',
-            }}
-          />
+    <div className="col">
+      <div className="product-card-pro">
+        <div className="product-image-area">
+          {product.featured && <span className="product-badge">Hot</span>}
 
-          {product.featured && (
-            <span className="position-absolute top-0 end-0 badge bg-danger m-2">
-              Hot
-            </span>
-          )}
+          <button className="quick-view-btn">
+            <i className="bi bi-heart"></i>
+          </button>
+
+          <img src={product.image_url} alt={product.name} />
         </div>
 
-        <div className="card-body d-flex flex-column">
-          <h5 className="card-title fw-bold text-dark">{product.name}</h5>
+        <div className="product-info">
+          <div className="d-flex justify-content-between align-items-center mb-2">
+            <span className="product-category">{product.category}</span>
+            <span className="product-rating">
+              <i className="bi bi-star-fill"></i> 4.8
+            </span>
+          </div>
 
-          <p className="card-text small text-secondary mb-2">
-            {product.specs}
-          </p>
+          <h5>{product.name}</h5>
 
-          <div className="mt-auto">
-            <div className="mb-3">
-              {product.original_price ? (
-                <>
-                  <span className="text-danger fw-bold">${product.price}</span>{' '}
-                  <small className="text-muted text-decoration-line-through">
-                    ${product.original_price}
-                  </small>
-                </>
-              ) : (
-                <span className="text-success fw-bold">${product.price}</span>
+          <p>{product.specs}</p>
+
+          <div className="product-price-row">
+            <div>
+              <span className="product-price">${product.price}</span>
+              {product.original_price && (
+                <span className="old-price">${product.original_price}</span>
               )}
             </div>
 
-            <button
-              className="btn btn-primary w-100 rounded-pill mb-2"
-              onClick={() => addToCart(product)}
-            >
-              Add to Cart
+            <span className="stock-badge">In Stock</span>
+          </div>
+
+          <div className="product-actions">
+            <button onClick={() => addToCart(product)}>
+              <i className="bi bi-bag-plus"></i>
+              Add
             </button>
 
-            <Link
-              to={`/products/${product.id}`}
-              className="btn btn-outline-secondary w-100 rounded-pill"
-            >
-              View Details
+            <Link to={`/products/${product.id}`}>
+              Details
             </Link>
           </div>
         </div>

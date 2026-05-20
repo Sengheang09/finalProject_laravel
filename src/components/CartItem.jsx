@@ -6,41 +6,33 @@ export default function CartItem({ item }) {
   return (
     <tr>
       <td>
-        <div className="d-flex align-items-center">
-          <img
-            src={item.image_url}
-            alt={item.name}
-            className="rounded-3 me-3"
-            style={{
-              width: '60px',
-              height: '60px',
-              objectFit: 'contain',
-            }}
-          />
-          <h6 className="mb-0 fw-bold">{item.name}</h6>
+        <div className="d-flex align-items-center gap-3">
+          <div className="bg-light rounded-4 p-2">
+            <img
+              src={item.image_url}
+              alt={item.name}
+              style={{ width: '70px', height: '70px', objectFit: 'contain' }}
+            />
+          </div>
+          <strong>{item.name}</strong>
         </div>
       </td>
 
       <td className="fw-bold">${item.price}</td>
 
       <td>
-        <div className="input-group input-group-sm" style={{ width: '100px' }}>
+        <div className="d-flex align-items-center gap-2">
           <button
-            className="btn btn-outline-secondary"
+            className="btn btn-light rounded-circle"
             onClick={() => updateQuantity(item.id, item.quantity - 1)}
           >
             -
           </button>
 
-          <input
-            type="text"
-            className="form-control text-center"
-            value={item.quantity}
-            readOnly
-          />
+          <strong>{item.quantity}</strong>
 
           <button
-            className="btn btn-outline-secondary"
+            className="btn btn-light rounded-circle"
             onClick={() => updateQuantity(item.id, item.quantity + 1)}
           >
             +
@@ -48,13 +40,11 @@ export default function CartItem({ item }) {
         </div>
       </td>
 
-      <td className="fw-bold text-primary">
-        ${item.price * item.quantity}
-      </td>
+      <td className="fw-bold text-primary">${item.price * item.quantity}</td>
 
       <td>
         <button
-          className="btn btn-link text-danger p-0"
+          className="btn btn-light text-danger rounded-circle"
           onClick={() => removeFromCart(item.id)}
         >
           <i className="bi bi-trash"></i>

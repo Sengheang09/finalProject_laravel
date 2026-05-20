@@ -7,75 +7,109 @@ export default function Home() {
     <>
       <Navbar />
 
-      <section className="hero py-5 mt-5">
-        <div className="container py-5">
-          <div className="row align-items-center">
-            <div className="col-lg-6 mb-4 mb-lg-0">
-              <h1 className="display-4 fw-bold mb-3">
-                Your Trusted Computer Store in Cambodia
-              </h1>
-              <p className="lead mb-4">
-                Premium laptops, powerful desktops, and essential accessories at unbeatable prices.
+      <main>
+        <section className="hero-new">
+          <div className="container">
+            <div className="row align-items-center g-5">
+              <div className="col-lg-6">
+                <div className="hero-badge">
+                  <i className="bi bi-stars"></i>
+                  New modern computer store
+                </div>
+
+                <h1 className="hero-title mb-4">
+                  Upgrade Your Setup With <span>Premium Tech</span>
+                </h1>
+
+                <p className="hero-text mb-4">
+                  Shop powerful laptops, gaming desktops, accessories, and computer equipment with fast delivery and trusted support.
+                </p>
+
+                <div className="d-flex flex-wrap gap-3">
+                  <Link to="/products" className="btn btn-primary btn-lg rounded-pill px-5">
+                    Shop Products
+                  </Link>
+
+                  <Link to="/about" className="btn btn-light btn-lg rounded-pill px-5">
+                    Learn More
+                  </Link>
+                </div>
+              </div>
+
+              <div className="col-lg-6">
+                <div className="hero-visual text-center">
+                  <div className="float-card one">
+                    <i className="bi bi-truck"></i>
+                    <div>
+                      <strong>Fast Delivery</strong>
+                      <p className="m-0 small text-muted">Across Cambodia</p>
+                    </div>
+                  </div>
+
+                  <i className="bi bi-laptop hero-laptop"></i>
+
+                  <div className="float-card two">
+                    <i className="bi bi-shield-check"></i>
+                    <div>
+                      <strong>Warranty</strong>
+                      <p className="m-0 small text-muted">Official products</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-padding bg-white">
+          <div className="container">
+            <div className="text-center mb-5">
+              <h2 className="section-title">Why Shop With Us?</h2>
+              <p className="section-subtitle">
+                We make computer shopping easier, safer, and faster.
               </p>
-              <Link to="/products" className="btn btn-primary btn-lg rounded-pill px-4">
-                Shop Now
-              </Link>
             </div>
 
-            <div className="col-lg-6">
-              <div className="bg-white rounded-4 shadow-lg p-5 text-center">
-                <i className="bi bi-laptop display-1 text-primary"></i>
-                <h3 className="mt-3 fw-bold">Computer Shop</h3>
-                <p className="text-secondary mb-0">
-                  Products loaded from Laravel API
-                </p>
+            <div className="row g-4">
+              <div className="col-md-4">
+                <div className="clean-card p-4 h-100">
+                  <div className="icon-box mb-4">
+                    <i className="bi bi-cpu"></i>
+                  </div>
+                  <h4 className="fw-bold">Quality Products</h4>
+                  <p className="text-muted mb-0">
+                    Original laptops, desktops, and accessories selected for students, workers, and gamers.
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-md-4">
+                <div className="clean-card p-4 h-100">
+                  <div className="icon-box mb-4">
+                    <i className="bi bi-lightning-charge"></i>
+                  </div>
+                  <h4 className="fw-bold">Fast Service</h4>
+                  <p className="text-muted mb-0">
+                    Quick ordering, simple checkout, and fast product delivery.
+                  </p>
+                </div>
+              </div>
+
+              <div className="col-md-4">
+                <div className="clean-card p-4 h-100">
+                  <div className="icon-box mb-4">
+                    <i className="bi bi-headset"></i>
+                  </div>
+                  <h4 className="fw-bold">Friendly Support</h4>
+                  <p className="text-muted mb-0">
+                    Get help choosing products and solving technical problems.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="features py-5 bg-white">
-        <div className="container">
-          <div className="row g-4">
-            <div className="col-md-4">
-              <div className="card h-100 border-0 bg-light p-4 text-center hover-card">
-                <div className="feature-icon mb-3 mx-auto d-flex align-items-center justify-content-center text-white rounded-circle">
-                  <i className="bi bi-truck fs-3"></i>
-                </div>
-                <h3 className="h4">Fast Delivery</h3>
-                <p className="text-muted">
-                  Free delivery across Phnom Penh. Nationwide shipping available.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="card h-100 border-0 bg-light p-4 text-center hover-card">
-                <div className="feature-icon mb-3 mx-auto d-flex align-items-center justify-content-center text-white rounded-circle">
-                  <i className="bi bi-shield-check fs-3"></i>
-                </div>
-                <h3 className="h4">Official Warranty</h3>
-                <p className="text-muted">
-                  1-3 years warranty on all products from authorized brands.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="card h-100 border-0 bg-light p-4 text-center hover-card">
-                <div className="feature-icon mb-3 mx-auto d-flex align-items-center justify-content-center text-white rounded-circle">
-                  <i className="bi bi-headset fs-3"></i>
-                </div>
-                <h3 className="h4">24/7 Support</h3>
-                <p className="text-muted">
-                  Technical support and after-sales service guaranteed.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </>

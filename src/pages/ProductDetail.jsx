@@ -9,7 +9,6 @@ import { useCart } from '../context/CartContext'
 export default function ProductDetail() {
   const { id } = useParams()
   const { addToCart } = useCart()
-
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -32,121 +31,91 @@ export default function ProductDetail() {
     <>
       <Navbar />
 
-      <main className="product-detail-main py-5 mt-5">
-        <div className="container py-5">
-          <nav aria-label="breadcrumb" className="mb-4">
-            <ol className="breadcrumb">
-              <li className="breadcrumb-item">
-                <Link to="/" className="text-decoration-none">Home</Link>
-              </li>
-              <li className="breadcrumb-item">
-                <Link to="/products" className="text-decoration-none">Products</Link>
-              </li>
-              <li className="breadcrumb-item active">
-                {product ? product.name : 'Product Name'}
-              </li>
-            </ol>
-          </nav>
+      <main>
+        <section className="page-hero">
+          <div className="container">
+            <h1 className="display-4">Product Details</h1>
+            <p className="section-subtitle">Check product information before adding to cart.</p>
+          </div>
+        </section>
 
-          {loading ? (
-            <Loader />
-          ) : !product ? (
-            <div className="text-center py-5">
-              <h2 className="text-danger">Product Not Found</h2>
-              <p className="lead">
-                We couldn't find the product you're looking for.
-              </p>
-              <Link to="/products" className="btn btn-primary rounded-pill mt-3">
-                Back to Products
-              </Link>
-            </div>
-          ) : (
-            <div className="row align-items-center bg-white rounded-4 shadow-sm p-4 border">
-              <div className="col-md-6 mb-4 mb-md-0 text-center">
-                <img
-                  src={product.image_url}
-                  alt={product.name}
-                  className="img-fluid"
-                  style={{
-                    maxHeight: '400px',
-                    objectFit: 'contain',
-                  }}
-                />
+        <section className="section-padding">
+          <div className="container">
+            {loading ? (
+              <Loader />
+            ) : !product ? (
+              <div className="text-center py-5">
+                <h2 className="text-danger">Product Not Found</h2>
+                <Link to="/products" className="btn btn-primary rounded-pill mt-3">
+                  Back to Products
+                </Link>
               </div>
+            ) : (
+              <div className="clean-card p-4 p-lg-5">
+                <div className="row align-items-center g-5">
+                  <div className="col-lg-6 text-center">
+                    <div className="product-img-wrap rounded-5" style={{ height: '430px' }}>
+                      <img
+                        src={product.image_url}
+                        alt={product.name}
+                        className="img-fluid"
+                        style={{ maxHeight: '360px', objectFit: 'contain' }}
+                      />
+                    </div>
+                  </div>
 
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <span className="badge bg-primary rounded-pill px-3 py-2 text-uppercase">
-                    {product.category}
-                  </span>
-
-                  {product.featured && (
-                    <span className="badge bg-danger rounded-pill px-3 py-2 text-uppercase ms-2">
-                      Featured
+                  <div className="col-lg-6">
+                    <span className="badge bg-primary rounded-pill px-3 py-2 text-capitalize mb-3">
+                      {product.category}
                     </span>
-                  )}
-                </div>
 
-                <h1 className="display-5 fw-bold text-dark mb-3">
-                  {product.name}
-                </h1>
+                    <h1 className="fw-bold text-dark mb-3">{product.name}</h1>
 
-                <div className="d-flex align-items-center mb-4">
-                  {product.original_price ? (
-                    <>
-                      <h2 className="text-danger display-5 fw-bold mb-0 me-3">
-                        ${product.price}
-                      </h2>
-                      <h4 className="text-muted text-decoration-line-through mt-2">
-                        ${product.original_price}
-                      </h4>
-                    </>
-                  ) : (
-                    <h2 className="text-success display-5 fw-bold mb-0">
-                      ${product.price}
-                    </h2>
-                  )}
-                </div>
+                    <div className="d-flex align-items-center gap-3 mb-4">
+                      <h2 className="product-price m-0">${product.price}</h2>
+                      {product.original_price && (
+                        <h5 className="text-muted text-decoration-line-through m-0">
+                          ${product.original_price}
+                        </h5>
+                      )}
+                    </div>
 
-                <p className="lead text-secondary mb-4">
-                  {product.description}
-                </p>
+                    <p className="lead text-muted mb-4">{product.description}</p>
 
-                <div className="mb-4">
-                  <h5 className="fw-bold text-dark mb-2">Specifications:</h5>
+                    <h5 className="fw-bold mb-3">Specifications</h5>
+                    <div className="row g-2 mb-4">
+                      {product.specs?.split('•').map((spec, index) => (
+                        <div className="col-md-6" key={index}>
+                          <div className="d-flex align-items-center gap-2">
+                            <i className="bi bi-check-circle-fill text-primary"></i>
+                            <span>{spec.trim()}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
 
-                  <ul className="list-group list-group-flush">
-                    {product.specs?.split('•').map((spec, index) => (
-                      <li
-                        key={index}
-                        className="list-group-item bg-transparent px-0"
+                    <div className="d-flex flex-wrap gap-3">
+                      <button
+                        className="btn btn-primary btn-lg rounded-pill px-5"
+                        onClick={() => addToCart(product)}
                       >
-                        <i className="bi bi-check2-circle text-primary me-2"></i>
-                        {spec.trim()}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        <i className="bi bi-bag-plus me-2"></i>
+                        Add to Cart
+                      </button>
 
-                <div className="d-grid gap-2 d-md-flex">
-                  <button
-                    className="btn btn-primary btn-lg rounded-pill px-5 flex-grow-1"
-                    onClick={() => addToCart(product)}
-                  >
-                    Add to Cart
-                  </button>
-
-                  <Link
-                    to="/products"
-                    className="btn btn-outline-secondary btn-lg rounded-pill px-4"
-                  >
-                    Continue Shopping
-                  </Link>
+                      <Link
+                        to="/products"
+                        className="btn btn-light btn-lg rounded-pill px-5"
+                      >
+                        Continue Shopping
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </section>
       </main>
 
       <Footer />

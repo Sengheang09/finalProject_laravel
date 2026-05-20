@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import logo from '../assets/images/logo_shop.webp'
+
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
@@ -30,45 +30,42 @@ export default function Register() {
     <>
       <Navbar />
 
-      <main className="auth-new-page">
+      <main className="auth-page-new">
         <div className="container">
-          <div className="auth-new-card">
+          <div className="auth-card-new">
 
-            <div className="auth-new-left">
-              <div className="auth-circle circle-one"></div>
-              <div className="auth-circle circle-two"></div>
-              <div className="auth-dots dots-one"></div>
-              <div className="auth-dots dots-two"></div>
-
-              <div className="auth-new-left-content">
-                <h1>Welcome to Computer Shop</h1>
-                <p>
-                  Create an account and start shopping the best computers and accessories.
-                </p>
+            <div className="auth-banner">
+              <div className="auth-badge">
+                <i className="bi bi-person-plus me-2"></i>
+                Create Account
               </div>
+
+              <h1>Join TechNova</h1>
+
+              <p>
+                Create your customer account and start shopping modern computer products.
+              </p>
+
+              <i className="bi bi-pc-display auth-big-icon"></i>
             </div>
 
-            <div className="auth-new-right">
-              <div className="auth-logo-center">
-                <img src={logo} alt="Computer Shop" />
-              </div>
-
+            <div className="auth-form-box">
               <h2>Create Account</h2>
 
-              <div className="auth-subtitle">
-                <span></span>
-                <p><strong>Join</strong> our community today</p>
-                <span></span>
-              </div>
+              <p className="auth-desc">
+                Register as a new customer
+              </p>
 
               <form onSubmit={submit}>
-                <div className="mb-3">
+                <div className="mb-4">
                   <label className="auth-label">Name</label>
-                  <div className="auth-control">
+
+                  <div className="auth-input">
                     <i className="bi bi-person"></i>
+
                     <input
                       type="text"
-                      placeholder="Enter your full name"
+                      placeholder="Enter full name"
                       value={form.name}
                       onChange={(e) =>
                         setForm({ ...form, name: e.target.value })
@@ -78,13 +75,15 @@ export default function Register() {
                   </div>
                 </div>
 
-                <div className="mb-3">
+                <div className="mb-4">
                   <label className="auth-label">Email</label>
-                  <div className="auth-control">
+
+                  <div className="auth-input">
                     <i className="bi bi-envelope"></i>
+
                     <input
                       type="email"
-                      placeholder="Enter your email address"
+                      placeholder="Enter email"
                       value={form.email}
                       onChange={(e) =>
                         setForm({ ...form, email: e.target.value })
@@ -96,11 +95,13 @@ export default function Register() {
 
                 <div className="mb-4">
                   <label className="auth-label">Password</label>
-                  <div className="auth-control">
+
+                  <div className="auth-input">
                     <i className="bi bi-lock"></i>
+
                     <input
                       type="password"
-                      placeholder="Create a password"
+                      placeholder="Create password"
                       value={form.password}
                       onChange={(e) =>
                         setForm({ ...form, password: e.target.value })
@@ -110,14 +111,17 @@ export default function Register() {
                   </div>
                 </div>
 
-                <button className="auth-submit-btn">
+                <button className="auth-btn-login">
                   Sign Up
                 </button>
               </form>
 
-              <div className="auth-switch-text">
-                Already have an account?{' '}
-                <Link to="/login">Login</Link>
+              <div className="auth-switch">
+                Already have an account?
+
+                <Link to="/login">
+                  Login
+                </Link>
               </div>
             </div>
 

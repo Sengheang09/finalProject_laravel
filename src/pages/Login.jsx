@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import logo from '../assets/images/logo_shop.webp'
+
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
@@ -34,48 +34,54 @@ export default function Login() {
     <>
       <Navbar />
 
-      <main className="auth-new-page">
+      <main className="auth-page-new">
         <div className="container">
-          <div className="auth-new-card">
 
-            <div className="auth-new-left">
-              <div className="auth-circle circle-one"></div>
-              <div className="auth-circle circle-two"></div>
-              <div className="auth-dots dots-one"></div>
-              <div className="auth-dots dots-two"></div>
+          <div className="auth-card-new">
 
-              <div className="auth-new-left-content">
-                <h1>Welcome to Computer Shop</h1>
-                <p>
-                  Login to shop laptops, desktops, and accessories with a real ecommerce system.
-                </p>
+            <div className="auth-banner">
+              <div className="auth-badge">
+                <i className="bi bi-shield-lock me-2"></i>
+                Secure Login
               </div>
+
+              <h1>Welcome Back!</h1>
+
+              <p>
+                Login to continue shopping your favorite laptops,
+                desktops, and accessories.
+              </p>
+
+              <i className="bi bi-laptop auth-big-icon"></i>
             </div>
 
-            <div className="auth-new-right">
-              <div className="auth-logo-center">
-                <img src={logo} alt="Computer Shop" />
-              </div>
+            <div className="auth-form-box">
 
-              <h2>Hello! Welcome back</h2>
+              <h2>Login Account</h2>
 
-              <div className="auth-subtitle">
-                <span></span>
-                <p><strong>Sign in</strong> to continue shopping</p>
-                <span></span>
-              </div>
+              <p className="auth-desc">
+                Enter your email and password
+              </p>
 
               <form onSubmit={submit}>
-                <div className="mb-3">
-                  <label className="auth-label">Email</label>
-                  <div className="auth-control">
+
+                <div className="mb-4">
+                  <label className="auth-label">
+                    Email
+                  </label>
+
+                  <div className="auth-input">
                     <i className="bi bi-envelope"></i>
+
                     <input
                       type="email"
-                      placeholder="Enter your email address"
+                      placeholder="Enter email"
                       value={form.email}
                       onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
+                        setForm({
+                          ...form,
+                          email: e.target.value,
+                        })
                       }
                       required
                     />
@@ -83,33 +89,44 @@ export default function Login() {
                 </div>
 
                 <div className="mb-4">
-                  <label className="auth-label">Password</label>
-                  <div className="auth-control">
+                  <label className="auth-label">
+                    Password
+                  </label>
+
+                  <div className="auth-input">
                     <i className="bi bi-lock"></i>
+
                     <input
                       type="password"
-                      placeholder="Enter your password"
+                      placeholder="Enter password"
                       value={form.password}
                       onChange={(e) =>
-                        setForm({ ...form, password: e.target.value })
+                        setForm({
+                          ...form,
+                          password: e.target.value,
+                        })
                       }
                       required
                     />
                   </div>
                 </div>
 
-                <button className="auth-submit-btn">
+                <button className="auth-btn-login">
                   Login
                 </button>
               </form>
 
-              <div className="auth-switch-text">
-                Don&apos;t have an account?{' '}
-                <Link to="/register">Create Account</Link>
+              <div className="auth-switch">
+                Don&apos;t have an account?
+
+                <Link to="/register">
+                  Create Account
+                </Link>
               </div>
             </div>
 
           </div>
+
         </div>
       </main>
 
